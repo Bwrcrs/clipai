@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>ClipAI 设置</title>
+  <style>
+    body {
+      font: 14px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      max-width: 640px;
+      margin: 32px auto;
+      padding: 0 16px;
+      color: #1f2328;
+    }
+    h1 { font-size: 20px; }
+    h2 { font-size: 16px; margin-top: 28px; }
+    label { display: block; margin: 16px 0 6px; font-weight: 600; }
+    input, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      font: inherit;
+    }
+    textarea { min-height: 72px; resize: vertical; }
+    button {
+      margin-top: 20px;
+      padding: 8px 16px;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      background: #f6f8fa;
+      cursor: pointer;
+      font: inherit;
+    }
+    button[type="submit"] { background: #1f883d; color: #fff; border-color: #1f883d; }
+    button + button { margin-left: 8px; }
+    #status { margin-top: 16px; min-height: 20px; }
+
+    /* 动作编辑器 */
+    .action-row {
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .action-row .a-title { font-weight: 600; }
+    .action-row .a-prompt { min-height: 56px; margin-top: 8px; }
+    .action-row .a-del {
+      margin-top: 8px;
+      padding: 4px 12px;
+      color: #c0392b;
+      border-color: #f0c0c0;
+      background: #fff5f5;
+    }
+    .action-row .a-del:hover { background: #ffe9e9; }
+  </style>
+</head>
+<body>
+  <h1>ClipAI 设置</h1>
+  <p>填写一个 OpenAI 兼容接口即可（DeepSeek / OpenAI / Claude 代理都行）。API Key 只保存在你本机浏览器里，只会发给你填的这个 baseUrl。</p>
+
+  <form id="form">
+    <label for="baseUrl">API 地址（baseUrl）</label>
+    <input id="baseUrl" placeholder="https://api.deepseek.com/v1" />
+
+    <label for="model">模型（model）</label>
+    <input id="model" placeholder="deepseek-chat" />
+
+    <label for="apiKey">API Key</label>
+    <input id="apiKey" type="password" placeholder="sk-..." />
+
+    <h2>右键动作</h2>
+    <p>每个动作对应右键菜单里的一项：<b>标题</b>是菜单文字，<b>提示词</b>是发给模型的指令。</p>
+    <div id="actions"></div>
+    <button type="button" id="addAction">＋ 添加动作</button>
+
+    <button type="submit">保存</button>
+    <button type="button" id="test">测试连接</button>
+  </form>
+  <div id="status"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>

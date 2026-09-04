@@ -1,0 +1,104 @@
+/* content.css —— 悬浮结果面板的样式。所有选择器都加 #clipai-panel 前缀，避免影响宿主网页。 */
+
+#clipai-panel {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 340px;
+  max-height: 70vh;
+  z-index: 2147483647; /* 保证浮在最上层 */
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  font: 14px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #1f2328;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#clipai-panel .clipai-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #f6f8fa;
+  border-bottom: 1px solid #eaecef;
+  font-weight: 600;
+}
+
+#clipai-panel .clipai-close {
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  cursor: pointer;
+  color: #667;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+#clipai-panel .clipai-close:hover {
+  color: #1f2328;
+}
+
+#clipai-panel .clipai-body {
+  padding: 12px 14px;
+  overflow-y: auto;
+  white-space: pre-wrap; /* 保留换行，让纯文本结果分行显示 */
+  word-break: break-word;
+}
+
+#clipai-panel.clipai-error .clipai-body {
+  color: #c0392b;
+}
+
+#clipai-panel .clipai-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #ccc;
+  border-top-color: #333;
+  border-radius: 50%;
+  animation: clipai-spin 0.8s linear infinite;
+  vertical-align: -2px;
+}
+
+@keyframes clipai-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Markdown 渲染出的元素样式 */
+
+#clipai-panel .clipai-body h1,
+#clipai-panel .clipai-body h2,
+#clipai-panel .clipai-body h3 {
+  margin: 10px 0 6px;
+  line-height: 1.3;
+}
+#clipai-panel .clipai-body h1 { font-size: 16px; }
+#clipai-panel .clipai-body h2 { font-size: 15px; }
+#clipai-panel .clipai-body h3 { font-size: 14px; }
+#clipai-panel .clipai-body p { margin: 0 0 8px; }
+#clipai-panel .clipai-body ul,
+#clipai-panel .clipai-body ol { margin: 0 0 8px; padding-left: 20px; }
+#clipai-panel .clipai-body li { margin: 2px 0; }
+#clipai-panel .clipai-body pre {
+  background: #f6f8fa;
+  border: 1px solid #eaecef;
+  border-radius: 6px;
+  padding: 10px;
+  overflow-x: auto;
+}
+#clipai-panel .clipai-body code {
+  font-family: "SF Mono", Consolas, "Courier New", monospace;
+  font-size: 12.5px;
+  background: #f6f8fa;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+#clipai-panel .clipai-body pre code {
+  background: transparent;
+  padding: 0;
+}
